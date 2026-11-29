@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconLink from '#lib/components/icon-link.svelte';
+	import Intro from '#lib/content/intro.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { AFFILIATIONS, CONTACT_LINKS, SOCIAL_LINKS } from '#lib/data/links.js';
 </script>
@@ -58,7 +59,9 @@
 	</ul>
 </section>
 
-<!-- "About me" (src/content/intro.mdx) is ported in the next step -->
+<section id="about" class="prose prose-neutral prose-invert mt-12 scroll-mt-8">
+	<Intro />
+</section>
 
 <section class="mt-12 scroll-mt-8" aria-labelledby="contact">
 	<h2 id="contact" class="text-2xl font-bold tracking-tight">Contact me</h2>
