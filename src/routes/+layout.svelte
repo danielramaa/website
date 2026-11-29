@@ -5,7 +5,7 @@
 	import SiteBreadcrumbs from '#lib/components/site-breadcrumbs.svelte';
 	import SiteFooter from '#lib/components/site-footer.svelte';
 	import SiteHeader from '#lib/components/site-header.svelte';
-	import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '#lib/site.js';
+	import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_NAME, SITE_URL } from '#lib/site.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -18,6 +18,8 @@
 	const title = $derived(page.error ? errorLabel : (page.data.title ?? DEFAULT_TITLE));
 	const description = $derived(page.data.description ?? DEFAULT_DESCRIPTION);
 	const noindex = $derived(page.error ? true : (page.data.noindex ?? false));
+	// Absolute URL with trailing slash (trailingSlash: 'always'), e.g. https://danielramaa.com/projects/
+	const canonical = $derived(`${SITE_URL}${page.url.pathname}`);
 	// Breadcrumbs on every page except home (empty trail)
 	const trail = $derived(
 		page.error ? [{ label: errorLabel }] : (page.data.breadcrumbs ?? crumbsFromPath(page.url.pathname))
@@ -29,7 +31,22 @@
 	<meta name="description" content={description} />
 	{#if noindex}
 		<meta name="robots" content="noindex" />
+	{:else}
+		<!-- Pages with noindex (404, errors) get no canonical URL and are not in the sitemap -->
+		<link rel="canonical" href={canonical} />
+		<meta property="og:url" content={canonical} />
 	{/if}
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:image" content={OG_IMAGE.url} />
+	<meta property="og:image:type" content={OG_IMAGE.type} />
+	<meta property="og:image:width" content={String(OG_IMAGE.width)} />
+	<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+	<meta property="og:image:alt" content={OG_IMAGE.alt} />
+	<!-- Square image, so the small card -->
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 <div class="flex min-h-svh flex-col">
