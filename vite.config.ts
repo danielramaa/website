@@ -1,3 +1,4 @@
+import { enhancedImages } from '@sveltejs/enhanced-img';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -7,6 +8,7 @@ export default defineConfig({
 	// Fixed at build time (like the Astro site), so prerendered HTML and hydration always agree
 	define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
 	plugins: [
+		enhancedImages(),
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {
