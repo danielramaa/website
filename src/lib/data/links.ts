@@ -6,6 +6,8 @@ import IconBrandLinkedin from '@tabler/icons-svelte-runes/icons/brand-linkedin';
 import Mail from '@lucide/svelte/icons/mail';
 
 export const CV_URL = '/cv/daniel-rama-cv.pdf';
+/** File name suggested to the browser by the `download` attribute of the CV links. */
+export const CV_DOWNLOAD_NAME = 'Daniel Rama - CV.pdf';
 
 /**
  * Props shared by Lucide and Tabler icon components.
