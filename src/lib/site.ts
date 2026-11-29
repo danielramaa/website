@@ -1,7 +1,11 @@
 /** Production URL, used for canonical links, Open Graph and the sitemap. */
 export const SITE_URL = 'https://danielramaa.com';
 
+/** Brand shown in the header and footer. */
 export const SITE_NAME = 'danielramaa';
+
+/** og:site_name (the person's name, not the brand). */
+export const OG_SITE_NAME = 'Daniel Rama';
 
 export const DEFAULT_TITLE = 'danielramaa';
 

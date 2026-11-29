@@ -5,7 +5,7 @@
 	import SiteBreadcrumbs from '#lib/components/site-breadcrumbs.svelte';
 	import SiteFooter from '#lib/components/site-footer.svelte';
 	import SiteHeader from '#lib/components/site-header.svelte';
-	import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_NAME, SITE_URL } from '#lib/site.js';
+	import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, OG_SITE_NAME, SITE_URL } from '#lib/site.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -37,7 +37,7 @@
 		<meta property="og:url" content={canonical} />
 	{/if}
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:site_name" content={OG_SITE_NAME} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={OG_IMAGE.url} />
