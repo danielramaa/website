@@ -10,7 +10,7 @@
 		     Shown at 128px (size-32): 1x, 2x and 3x widths, converted to avif/webp at build time. -->
 		<enhanced:img
 			src="#lib/assets/profile.webp?w=384;256;128"
-			alt="Daniel Rama smiling, wearing a grey sweatshirt, outdoors in front of green trees and a white building"
+			alt="Daniel Rama"
 			sizes="128px"
 			loading="eager"
 			fetchpriority="high"
