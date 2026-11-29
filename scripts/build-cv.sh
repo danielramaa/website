@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Compiles cv/daniel-rama-cv.tex and copies the PDF to public/ so the website serves it.
+# Compiles cv/daniel-rama-cv.tex and copies the PDF to static/ so the website serves it.
 set -euo pipefail
 
 SRC=cv/daniel-rama-cv.tex
 OUT=cv/build
-DEST=public/cv/daniel-rama-cv.pdf
+DEST=static/cv/daniel-rama-cv.pdf
 
 mkdir -p "$OUT"
 

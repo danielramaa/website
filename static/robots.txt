@@ -1,0 +1,5 @@
+# Allow crawling everything
+User-agent: *
+Disallow:
+
+Sitemap: https://danielramaa.com/sitemap.xml
