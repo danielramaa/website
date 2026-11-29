@@ -1,5 +1,7 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
+import type { Crumb } from './lib/breadcrumbs';
+
 declare global {
 	namespace App {
 		// interface Error {}
@@ -12,6 +14,8 @@ declare global {
 			description?: string;
 			/** Wider content column (max-w-4xl instead of max-w-2xl), e.g. for the embedded CV */
 			wide?: boolean;
+			/** Overrides the breadcrumb trail after "Home" (otherwise built from the URL) */
+			breadcrumbs?: Crumb[];
 		}
 		// interface PageState {}
 		// interface Platform {}
