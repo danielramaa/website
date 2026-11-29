@@ -45,8 +45,8 @@
 	<meta property="og:image:width" content={String(OG_IMAGE.width)} />
 	<meta property="og:image:height" content={String(OG_IMAGE.height)} />
 	<meta property="og:image:alt" content={OG_IMAGE.alt} />
-	<!-- Square image, so the small card -->
-	<meta name="twitter:card" content="summary" />
+	<!-- 1200x630 image, so the large card -->
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="flex min-h-svh flex-col">
