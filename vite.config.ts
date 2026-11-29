@@ -5,7 +5,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-	// Fixed at build time (like the Astro site), so prerendered HTML and hydration always agree
+	// Fixed at build time, so prerendered HTML and hydration always agree
 	define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
 	plugins: [
 		enhancedImages(),

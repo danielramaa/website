@@ -1,7 +1,7 @@
 <!--
 	"About me" text, ported from the former src/content/intro.mdx (plain HTML, no mdsvex).
 	Rendered inside a `prose` wrapper by the home page, which styles the headings, lists and links.
-	Apostrophes are typographic (’), as Astro's Markdown rendered them (smartypants), so the text stays identical.
+	Apostrophes in the text are typographic (’), not straight (').
 -->
 <h2>About me</h2>
 
