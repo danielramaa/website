@@ -16,6 +16,8 @@ declare global {
 			wide?: boolean;
 			/** Overrides the breadcrumb trail after "Home" (otherwise built from the URL) */
 			breadcrumbs?: Crumb[];
+			/** Adds <meta name="robots" content="noindex"> (error pages) */
+			noindex?: boolean;
 		}
 		// interface PageState {}
 		// interface Platform {}

@@ -10,16 +10,26 @@
 
 	let { children }: LayoutProps = $props();
 
+	// Errors during client-side navigation (+error.svelte) get the same metadata as the static 404 page,
+	// instead of a title and breadcrumbs derived from the invalid URL
+	const errorLabel = $derived(page.status === 404 ? 'Page not found' : 'Error');
+
 	// Each route sets these in its +page.ts load; they update on client-side navigation too
-	const title = $derived(page.data.title ?? DEFAULT_TITLE);
+	const title = $derived(page.error ? errorLabel : (page.data.title ?? DEFAULT_TITLE));
 	const description = $derived(page.data.description ?? DEFAULT_DESCRIPTION);
+	const noindex = $derived(page.error ? true : (page.data.noindex ?? false));
 	// Breadcrumbs on every page except home (empty trail)
-	const trail = $derived(page.data.breadcrumbs ?? crumbsFromPath(page.url.pathname));
+	const trail = $derived(
+		page.error ? [{ label: errorLabel }] : (page.data.breadcrumbs ?? crumbsFromPath(page.url.pathname))
+	);
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
+	{#if noindex}
+		<meta name="robots" content="noindex" />
+	{/if}
 </svelte:head>
 
 <div class="flex min-h-svh flex-col">
