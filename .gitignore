@@ -1,7 +1,10 @@
-# build output
-dist/
-# generated types
-.astro/
+# build output (SvelteKit + adapter-static)
+/build/
+# SvelteKit generated files and types
+/.svelte-kit/
+# Vite config timestamp files
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
 
 # dependencies
 node_modules/
