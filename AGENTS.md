@@ -56,6 +56,7 @@ Learned during the Astro → SvelteKit migration; follow them on every change.
 - **Sitemap is a fixed list:** when adding a page, add its path (with trailing slash) to `SITEMAP_PATHS` in `src/lib/site.ts`. Pages with `noindex` are never listed. Prerendering fails on broken internal links, which helps catch missing pages.
 - **`static/og.jpg` must be regenerated if the profile photo changes:** 600×600 JPEG (never AVIF/WebP), e.g. with sharp: `sharp('src/lib/assets/profile.webp').resize(600, 600, { fit: 'cover' }).jpeg({ quality: 82, mozjpeg: true, progressive: true }).toFile('static/og.jpg')`. Keep `OG_IMAGE` in `src/lib/site.ts` in sync.
 - **Components in `src/lib/components/ui/` are not hand-optimized:** keep them (and `tailwind-variants` + `cn` in `src/lib/utils.ts`) exactly as the shadcn-svelte CLI generates them, so future `add`s keep fitting. Put site-specific helpers elsewhere (e.g. `src/lib/url.ts`).
+- **No AI attribution in commits or pull requests:** never add `Co-Authored-By` trailers or any other line attributing the work to Claude (or another AI tool) in commit messages or pull request descriptions.
 - **Always dark, without mode-watcher:** no theme toggle, no theme script, no `prefers-color-scheme`; `class="dark"` stays fixed on `<html>`.
 
 ## Documentation
